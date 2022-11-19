@@ -1,0 +1,14 @@
+# Node / Python leftovers to disregard
+*.pyc
+__pycache__/
+logs/
+tmp/
+AGENTS.md
+
+# Deployment spots
+dist/
+build/
+
+# Local env files
+.env
+.secret.*
