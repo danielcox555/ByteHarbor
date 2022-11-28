@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Quick CLI to preview and stash Pocket Archive seeds."""
+from __future__ import annotations
+
+import argparse
+import sys
+
+from src import generate_seed, record_seed, load_catalog
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Pocket Archive idea helper")
+    parser.add_argument("--stash", "-s", action="store_true", help="Save the generated seed")
+    parser.add_argument("--list", "-l", action="store_true", help="List recent seeds")
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    if args.list:
+        catalog = load_catalog()
+        recent = catalog[-5:]
+        for idx, entry in enumerate(recent, 1):
+            print(f"{idx}. {entry['text']} [{', '.join(entry['tags'])}]")
+        return
+    seed = generate_seed()
+    print(seed)
+    if args.stash:
+        record_seed(seed, tags=("quick",))
+        print("Saved to data/catalog.json")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
